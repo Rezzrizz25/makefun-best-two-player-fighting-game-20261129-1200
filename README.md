@@ -6,6 +6,8 @@
 
 Play make.fun bounties with me: https://make.fun/r/v4m1pbv2
 
+Bounty: https://make.fun/bounty/best-two-player-fighting-game-20261129-1200
+
 A complete, original two-player fighting game that plays offline in a desktop
 browser from its own files. Two fighters share one keyboard on one screen:
 pick your fighter, trade blows, block, jump, dash and fire off specials until

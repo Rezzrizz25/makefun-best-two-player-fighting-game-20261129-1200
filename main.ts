@@ -48,10 +48,15 @@ function main() {
   }
   if (process.exitCode) return;
 
-  // Start from an empty output directory so a stale file from an earlier run
-  // can never leak into the entry.
-  rmSync(outputDir, { recursive: true, force: true });
+  // Start from a clean slate inside the output directory so a stale file
+  // from an earlier run can never leak into the entry. The directory itself
+  // is never removed: in the grader it is a volume mountpoint, and deleting
+  // a mountpoint fails even with force. Only the known contents go — the
+  // two trees we are about to lay down, plus any dossier left over.
   mkdirSync(outputDir, { recursive: true });
+  rmSync(join(outputDir, 'game'), { recursive: true, force: true });
+  rmSync(join(outputDir, 'screenshots'), { recursive: true, force: true });
+  rmSync(join(outputDir, 'dossier.json'), { force: true });
 
   cpSync(gameSource, join(outputDir, 'game'), { recursive: true });
   cpSync(shotsSource, join(outputDir, 'screenshots'), { recursive: true });
